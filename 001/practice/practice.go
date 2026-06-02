@@ -1,5 +1,10 @@
 package practice
 
+import (
+	"strconv"
+	"strings"
+)
+
 /*
 Exercise 001:
 
@@ -15,6 +20,14 @@ Tip: run `go test ./...` from this folder.
 // Ex001 should return all integers in [low, high] that are divisible by 7
 // but not by 5, joined by commas (e.g. "112,119,126,...").
 func Ex001(low, high int) string {
-	// TODO: write your solution here.
-	return ""
+
+	var nums []string
+
+	for i := low; i <= high; i++ {
+		if i%7 == 0 && i%5 != 0 {
+			nums = append(nums, strconv.Itoa(i))
+		}
+	}
+
+	return strings.Join(nums, ",")
 }
